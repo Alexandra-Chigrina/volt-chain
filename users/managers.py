@@ -2,6 +2,10 @@ from django.contrib.auth.models import BaseUserManager
 
 
 class UserManager(BaseUserManager):
+    """
+    Менеджер для кастомной модели пользователя с аутентификацией по e-mail.
+    """
+
     use_in_migrations = True
 
     def create_user(self, email, password=None, **extra_fields):

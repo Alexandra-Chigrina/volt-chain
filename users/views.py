@@ -6,6 +6,8 @@ from users.serializers import UserRegisterSerializer, UserSerializer
 
 
 class UserProfileView(RetrieveUpdateAPIView):
+    """Профиль текущего пользователя."""
+
     serializer_class = UserSerializer
     permission_classes = [IsAuthenticated]
 
@@ -14,6 +16,8 @@ class UserProfileView(RetrieveUpdateAPIView):
 
 
 class UserCreateAPIView(CreateAPIView):
+    """Регистрация нового пользователя."""
+
     queryset = User.objects.all()
     serializer_class = UserRegisterSerializer
     permission_classes = (AllowAny,)
