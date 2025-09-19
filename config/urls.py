@@ -6,6 +6,6 @@ from config import settings
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # path("", include("network.urls", namespace="network")),
+    path("", include("network.urls", namespace="network")),
     path("users/", include("users.urls", namespace="users")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
